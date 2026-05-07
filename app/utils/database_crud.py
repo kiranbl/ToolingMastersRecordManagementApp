@@ -1,4 +1,4 @@
-from app.models import tool_model, tool_performance_model, tool_production_model, machinemodel_model
+from app.models import tool_model, tool_performance_model, tool_production_model, machinemodel_model, make_model
 from app.utils.database_helpers import get_by_Id
 from sqlalchemy.orm import joinedload
 from fastapi import HTTPException
@@ -103,3 +103,20 @@ def update_performance_by_tool(db, performance_id, data):
 def delete_performance_by_tool(db, performance_id):
     return delete_record(db, tool_performance_model.ToolPerformance, performance_id)
 
+
+# Make Read Functions 
+
+def get_make(db):
+    obj = db.query(make_model.Make).all()
+    if not obj:
+        raise HTTPException(status_code=404,detail=f"{make_model.Make.__name__} not found")
+    return obj;
+
+
+# Make Read Functions 
+
+def get_model(db):
+    obj = db.query(machinemodel_model.Model).all()
+    if not obj:
+        raise HTTPException(status_code=404,detail=f"{machinemodel_model.Model.__name__} not found")
+    return obj;
